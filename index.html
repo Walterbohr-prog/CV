@@ -8,38 +8,20 @@
     <link rel="apple-touch-icon" href="apple-touch-icon.png">
     <title>Walter Bohr - Loïc Ponsot - Technicien Supérieur Informatique, Réseaux &amp; Cloud</title>
     <meta name="description" content="Portfolio technique de Loïc Ponsot, expert en systèmes, Technicien informatique, Systèmes et Réseaux, Support N2, réseaux, téléphonie IPBX et support informatique niveau 2. Découvrez mon parcours, mes compétences et mes réalisations.">
-    <meta property="og:title" content="Loïc Ponsot | Expert Systèmes & Réseaux">
+    <meta property="og:title" content="Loïc Ponsot | Expert Systèmes &amp; Réseaux">
     <meta property="og:description" content="Portfolio professionnel de Loïc Ponsot : Administrateur systèmes, réseaux et expert support technique.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://walter-bohr.com">
+    <meta property="og:image" content="https://walter-bohr.com/og-image.png">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:locale" content="fr_FR">
+    <meta name="twitter:card" content="summary_large_image">
     <link rel="canonical" href="https://walter-bohr.com">
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            50: '#f0f9ff',
-                            100: '#e0f2fe',
-                            500: '#0ea5e9',
-                            600: '#0284c7',
-                            700: '#0369a1',
-                            900: '#0c4a6e',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
     <style>
         body {
             font-family: 'Inter', sans-serif;
@@ -74,6 +56,7 @@
         }
 
         /* PRINT STYLESHEET: Dynamically converts the interactive web page into a gorgeous, clean, paper-friendly PDF resume */
+        @page { size: A4; margin: 12mm; }
         @media print {
             body {
                 background-color: #ffffff !important;
@@ -81,15 +64,15 @@
                 font-size: 11pt !important;
                 line-height: 1.4 !important;
             }
-            header, footer, nav, .no-print, #print-btn {
+            header, footer, nav, .slide-container.no-print, main .no-print, #print-btn {
                 display: none !important;
             }
             .slide-container {
                 display: block !important; /* Force all slides to be visible on printed page */
                 opacity: 1 !important;
                 transform: none !important;
-                page-break-inside: avoid;
-                margin-bottom: 2.5rem !important;
+                animation: none !important;
+                margin-bottom: 1rem !important;
                 border: none !important;
                 box-shadow: none !important;
             }
@@ -97,13 +80,36 @@
                 color: #0284c7 !important;
                 border-bottom: 2px solid #e2e8f0 !important;
                 padding-bottom: 0.5rem !important;
-                margin-top: 1.5rem !important;
-                font-size: 16pt !important;
+                margin-top: 0.75rem !important;
+                font-size: 14pt !important;
                 page-break-after: avoid;
             }
             .grid {
                 display: block !important; /* Fallback to block to prevent layout breaks on printers */
             }
+            .print-cols-2, .print-cols-3, .print-cols-4 {
+                display: grid !important;
+                gap: 0.5rem !important;
+            }
+            .print-cols-2 { grid-template-columns: 1fr 1fr !important; }
+            .print-cols-3 { grid-template-columns: repeat(3, 1fr) !important; }
+            .print-cols-4 { grid-template-columns: repeat(4, 1fr) !important; margin-bottom: 0.5rem !important; }
+            main { padding: 0 !important; max-width: none !important; }
+            main .p-6 { padding: 0.6rem !important; }
+            main .p-4 { padding: 0.4rem !important; }
+            main td, main th { padding: 0.25rem 0.4rem !important; }
+            main .text-sm, main p { font-size: 9pt !important; line-height: 1.35 !important; }
+            main h3 { font-size: 11pt !important; margin-bottom: 0.3rem !important; padding-bottom: 0.2rem !important; }
+            main ul > li + li { margin-top: 0.2rem !important; }
+            main .absolute.pointer-events-none { display: none !important; }
+            main .overflow-hidden, main .overflow-x-auto { overflow: visible !important; }
+            tr, li { page-break-inside: avoid; }
+            #slide3 .bg-slate-800.rounded-2xl { page-break-inside: auto; }
+            #slide3 .rounded-2xl > .flex { page-break-after: avoid; }
+            .slide-container > * + * { margin-top: 0.5rem !important; }
+            main .space-y-6 > * + *, main .space-y-4 > * + *, main .space-y-3 > * + * { margin-top: 0.4rem !important; }
+            main .leading-relaxed { margin-bottom: 0.3rem !important; }
+            main span.bg-slate-800 { margin-bottom: 0 !important; padding: 0.1rem 0.4rem !important; }
             /* Style adjustements for nested items to look stunning in print mode */
             .bg-slate-800, .bg-slate-900, .bg-slate-800\/50, .bg-slate-900\/60, .bg-slate-800\/40, .bg-gradient-to-br {
                 background: #f8fafc !important;
@@ -111,8 +117,9 @@
                 border: 1px solid #e2e8f0 !important;
                 box-shadow: none !important;
                 page-break-inside: avoid;
-                margin-bottom: 1rem !important;
+                margin-bottom: 0.5rem !important;
             }
+            .print-cols-2 > *, .print-cols-3 > *, .print-cols-4 > * { margin-bottom: 0 !important; }
             h1, h2, h3, h4, strong {
                 color: #0f172a !important;
             }
@@ -135,22 +142,23 @@
             /* Printable custom top-banner header to identify candidate on print */
             .print-only-header {
                 display: block !important;
-                margin-bottom: 2rem;
+                margin-bottom: 0.75rem;
                 border-bottom: 4px solid #0284c7;
-                padding-bottom: 1rem;
+                padding-bottom: 0.5rem;
             }
         }
         .print-only-header {
             display: none;
         }
     </style>
+    <!-- Tailwind compilé. Après tout ajout de classe : npx tailwindcss@3.4.17 -i tailwind.input.css -o styles.css --minify -->
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body class="min-h-screen flex flex-col justify-between">
     <!-- Print Only Header Element (Invisible in browser, perfectly formatted in PDF export) -->
     <div class="print-only-header">
         <div style="float: right; text-align: right; font-size: 10pt;">
             <p><strong>Email :</strong> contact@walter-bohr.com</p>
-            <p><strong>Tél :</strong> 06 71 83 57 58</p>
             <p><strong>Adresse :</strong> Mareuil-sur-Lay-Dissais (85)</p>
             <p><strong>Site web :</strong> www.walter-bohr.com</p>
         </div>
@@ -165,8 +173,7 @@
         <div class="max-w-7xl mx-auto flex flex-col lg:flex-row justify-between items-center gap-6">
             <div class="text-center lg:text-left">
                 <div class="flex items-center justify-center lg:justify-start gap-3 mb-2 flex-wrap">
-                    <span class="bg-brand-500 text-slate-900 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Disponibilité Immédiate</span>
-                    <span class="bg-emerald-500/20 text-emerald-400 text-xs font-semibold px-2.5 py-1 rounded-full border border-emerald-500/30">N2 / N3 à consolider</span>
+                    <span class="bg-brand-500 text-slate-900 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">En poste – préavis à prévoir</span>
                 </div>
                 <h1 class="text-3xl md:text-4xl font-extrabold text-white tracking-tight">PONSOT LOÏC</h1>
                 <p class="text-brand-500 font-semibold text-lg mt-1 tracking-wide">Technicien Supérieur Informatique, Réseaux &amp; Cloud</p>
@@ -178,27 +185,23 @@
             <!-- Quick Contact info grid -->
             <div class="flex flex-col sm:flex-row lg:flex-col xl:flex-row gap-4 items-center w-full lg:w-auto">
                 <div class="bg-slate-900/60 p-4 rounded-xl border border-slate-700/60 grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm w-full lg:max-w-md">
-                    <a href="tel:0671835758" class="flex items-center gap-2.5 hover:text-brand-500 transition-colors">
-                        <span class="w-8 h-8 rounded-lg bg-brand-500/10 flex items-center justify-center text-brand-500"><i class="fa-solid fa-phone"></i></span>
-                        <span>06 71 83 57 58</span>
-                    </a>
-                    <a href="mailto:contact@walter-bohr.com" class="flex items-center gap-2.5 hover:text-brand-500 transition-colors">
-                        <span class="w-8 h-8 rounded-lg bg-brand-500/10 flex items-center justify-center text-brand-500"><i class="fa-solid fa-envelope"></i></span>
+                    <a href="mailto:contact@walter-bohr.com" class="sm:col-span-2 flex items-center gap-2.5 hover:text-brand-500 transition-colors">
+                        <span class="w-8 h-8 rounded-lg bg-brand-500/10 flex items-center justify-center text-brand-500"><i aria-hidden="true" class="fa-solid fa-envelope"></i></span>
                         <span class="truncate">contact@walter-bohr.com</span>
                     </a>
                     <div class="flex items-center gap-2.5">
-                        <span class="w-8 h-8 rounded-lg bg-brand-500/10 flex items-center justify-center text-brand-500"><i class="fa-solid fa-location-dot"></i></span>
+                        <span class="w-8 h-8 rounded-lg bg-brand-500/10 flex items-center justify-center text-brand-500"><i aria-hidden="true" class="fa-solid fa-location-dot"></i></span>
                         <span>Mareuil-sur-Lay-Dissais (85)</span>
                     </div>
                     <div class="flex items-center gap-2.5">
-                        <span class="w-8 h-8 rounded-lg bg-brand-500/10 flex items-center justify-center text-brand-500"><i class="fa-solid fa-id-card"></i></span>
+                        <span class="w-8 h-8 rounded-lg bg-brand-500/10 flex items-center justify-center text-brand-500"><i aria-hidden="true" class="fa-solid fa-id-card"></i></span>
                         <span>Permis B &amp; Véhiculé</span>
                     </div>
                 </div>
 
                 <!-- Print Trigger Action Button -->
-                <button onclick="window.print()" id="print-btn" class="bg-emerald-600 hover:bg-emerald-500 text-white font-semibold text-sm py-3 px-5 rounded-xl shadow-lg transition-all duration-200 flex items-center gap-2 w-full sm:w-auto justify-center">
-                    <i class="fa-solid fa-file-pdf"></i> Imprimer / Enregistrer PDF
+                <button onclick="window.print()" id="print-btn" class="bg-emerald-700 hover:bg-emerald-800 text-white font-semibold text-sm py-3 px-5 rounded-xl shadow-lg transition-all duration-200 flex items-center gap-2 w-full sm:w-auto justify-center">
+                    <i aria-hidden="true" class="fa-solid fa-file-pdf"></i> Imprimer / Enregistrer PDF
                 </button>
             </div>
         </div>
@@ -206,24 +209,24 @@
 
     <!-- Slide Navigation Tabs -->
     <nav class="bg-slate-900 border-b border-slate-800 sticky top-0 z-50 px-2 py-3 overflow-x-auto">
-        <div class="max-w-7xl mx-auto flex justify-start lg:justify-center gap-2">
-            <button onclick="switchSlide(1)" id="btn-slide1" class="nav-btn px-4 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-2 shrink-0 bg-brand-600 text-white shadow-md shadow-brand-500/20">
-                <i class="fa-solid fa-user-gear"></i> Vue Synthétique
+        <div role="tablist" aria-label="Sections du CV" class="max-w-7xl mx-auto flex justify-start lg:justify-center gap-2">
+            <button type="button" role="tab" aria-controls="slide1" aria-selected="true" tabindex="0" onclick="switchSlide(1)" id="btn-slide1" class="nav-btn px-4 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-2 shrink-0 bg-brand-700 text-white shadow-md shadow-brand-500/20">
+                <i aria-hidden="true" class="fa-solid fa-user-gear"></i> Vue Synthétique
             </button>
-            <button onclick="switchSlide(2)" id="btn-slide2" class="nav-btn px-4 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-2 shrink-0 text-slate-400 hover:bg-slate-800 hover:text-slate-200">
-                <i class="fa-solid fa-layer-group"></i> Matrice de Compétences
+            <button type="button" role="tab" aria-controls="slide2" aria-selected="false" tabindex="-1" onclick="switchSlide(2)" id="btn-slide2" class="nav-btn px-4 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-2 shrink-0 text-slate-400 hover:bg-slate-800 hover:text-slate-200">
+                <i aria-hidden="true" class="fa-solid fa-layer-group"></i> Matrice de Compétences
             </button>
-            <button onclick="switchSlide(3)" id="btn-slide3" class="nav-btn px-4 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-2 shrink-0 text-slate-400 hover:bg-slate-800 hover:text-slate-200">
-                <i class="fa-solid fa-briefcase"></i> Expériences Clés
+            <button type="button" role="tab" aria-controls="slide3" aria-selected="false" tabindex="-1" onclick="switchSlide(3)" id="btn-slide3" class="nav-btn px-4 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-2 shrink-0 text-slate-400 hover:bg-slate-800 hover:text-slate-200">
+                <i aria-hidden="true" class="fa-solid fa-briefcase"></i> Expériences Clés
             </button>
-            <button onclick="switchSlide(4)" id="btn-slide4" class="nav-btn px-4 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-2 shrink-0 text-slate-400 hover:bg-slate-800 hover:text-slate-200">
-                <i class="fa-solid fa-clock-rotate-left"></i> Historique &amp; Formations
+            <button type="button" role="tab" aria-controls="slide4" aria-selected="false" tabindex="-1" onclick="switchSlide(4)" id="btn-slide4" class="nav-btn px-4 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-2 shrink-0 text-slate-400 hover:bg-slate-800 hover:text-slate-200">
+                <i aria-hidden="true" class="fa-solid fa-clock-rotate-left"></i> Historique &amp; Formations
             </button>
-            <button onclick="switchSlide(5)" id="btn-slide5" class="nav-btn px-4 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-2 shrink-0 text-slate-400 hover:bg-slate-800 hover:text-slate-200">
-                <i class="fa-solid fa-shield-halved"></i> Pourquoi me Recruter ?
+            <button type="button" role="tab" aria-controls="slide5" aria-selected="false" tabindex="-1" onclick="switchSlide(5)" id="btn-slide5" class="nav-btn px-4 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-2 shrink-0 text-slate-400 hover:bg-slate-800 hover:text-slate-200">
+                <i aria-hidden="true" class="fa-solid fa-shield-halved"></i> Pourquoi me Recruter ?
             </button>
-           <button onclick="switchSlide(6)" id="btn-slide6" class="nav-btn px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-2 transition-all hover:bg-slate-800">
-    <i class="fa-solid fa-code-branch"></i> Ce Projet
+           <button type="button" role="tab" aria-controls="slide6" aria-selected="false" tabindex="-1" onclick="switchSlide(6)" id="btn-slide6" class="nav-btn px-4 py-2.5 rounded-lg text-sm font-semibold flex items-center gap-2 transition-all hover:bg-slate-800">
+    <i aria-hidden="true" class="fa-solid fa-code-branch"></i> Ce Projet
            </button>
         </div>
     </nav>
@@ -232,13 +235,13 @@
     <main class="max-w-7xl mx-auto p-4 md:p-8 w-full flex-grow">
 
         <!-- SLIDE 1: Vue Synthétique -->
-        <div id="slide1" class="slide-container active space-y-8">
+        <div id="slide1" role="tabpanel" aria-labelledby="btn-slide1" class="slide-container active space-y-8">
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
                 <!-- Highlight Column Left: Core Strengths -->
                 <div class="lg:col-span-2 space-y-6">
                     <div class="bg-slate-800 p-6 rounded-2xl border border-slate-700/70 shadow-xl">
                         <h2 class="text-xl font-bold text-white mb-4 flex items-center gap-2.5">
-                            <i class="fa-solid fa-circle-nodes text-brand-500"></i> Profil Technico-Fonctionnel N2/N3
+                            <i aria-hidden="true" class="fa-solid fa-circle-nodes text-brand-500"></i> Profil Technico-Fonctionnel N2/N3
                         </h2>
                         <p class="text-slate-300 leading-relaxed mb-4 text-justify">
                             Fort d'un parcours diversifié débuté dans la relation client d'excellence et la supervision d'infrastructures critiques (supervision monétique chez AVEM / support Orange), j'ai consolidé de solides compétences d'administration système, réseau et cloud lors de mes dernières années d'exercice pro.
@@ -249,7 +252,7 @@
                     </div>
 
                     <!-- Highlight Badges Matrix -->
-                    <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                    <div class="print-cols-4 grid grid-cols-2 md:grid-cols-4 gap-4">
                         <div class="bg-slate-800/50 p-4 rounded-xl border border-slate-700/50 text-center">
                             <span class="block text-2xl mb-1 text-brand-500 font-extrabold">100+</span>
                             <span class="text-xs text-slate-400 font-semibold uppercase">Tenants M365 managés</span>
@@ -273,22 +276,22 @@
                 <div class="space-y-6">
                     <div class="bg-gradient-to-br from-slate-800 to-slate-900 p-6 rounded-2xl border border-slate-700/80 shadow-xl relative overflow-hidden">
                         <div class="absolute -right-12 -top-12 text-slate-700/20 text-9xl pointer-events-none">
-                            <i class="fa-solid fa-microchip"></i>
+                            <i aria-hidden="true" class="fa-solid fa-microchip"></i>
                         </div>
                         <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
-                            <i class="fa-solid fa-toolbox text-amber-500"></i> Équipement &amp; Labo Perso
+                            <i aria-hidden="true" class="fa-solid fa-toolbox text-amber-500"></i> Équipement &amp; Labo Perso
                         </h3>
                         <ul class="space-y-3.5 text-sm text-slate-300">
                             <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-shield-halved text-brand-500 mt-1"></i>
+                                <i aria-hidden="true" class="fa-solid fa-shield-halved text-brand-500 mt-1"></i>
                                 <span><strong>Clé IODD Mini Hardware :</strong> Montage d'ISO isolés en lecture seule, garantissant un environnement zéro-contamination chez le client.</span>
                             </li>
                             <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-server text-brand-500 mt-1"></i>
+                                <i aria-hidden="true" class="fa-solid fa-server text-brand-500 mt-1"></i>
                                 <span><strong>Boot VHDX d'environnement :</strong> Disque virtuel embarquant ma propre suite logicielle d'analyse, d'audit et de dépannage avancée.</span>
                             </li>
                             <li class="flex items-start gap-2.5">
-                                <i class="fa-solid fa-circle-info text-amber-400 mt-1"></i>
+                                <i aria-hidden="true" class="fa-solid fa-circle-info text-amber-400 mt-1"></i>
                                 <span><strong>Pédagogie d'intervention :</strong> Capacité éprouvée à calmer les conflits et rassurer les clients exigeants (ex-études de Psycho).</span>
                             </li>
                         </ul>
@@ -298,16 +301,16 @@
         </div>
 
         <!-- SLIDE 2: Matrice de Compétences -->
-        <div id="slide2" class="slide-container space-y-6">
+        <div id="slide2" role="tabpanel" aria-labelledby="btn-slide2" class="slide-container space-y-6">
             <h2 class="text-2xl font-bold text-white flex items-center gap-2">
-                <i class="fa-solid fa-layer-group text-brand-500"></i> Matrice des Compétences &amp; Technologies Maitrisées
+                <i aria-hidden="true" class="fa-solid fa-layer-group text-brand-500"></i> Matrice des Compétences &amp; Technologies Maîtrisées
             </h2>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="print-cols-3 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 
-                <!-- Administration Cloud & Identités -->
+                <!-- Administration Cloud &amp; Identités -->
                 <div class="bg-slate-800 p-6 rounded-xl border border-slate-700/60 shadow-lg">
                     <h3 class="text-lg font-bold text-white border-b border-slate-700 pb-3 mb-4 flex items-center gap-2">
-                        <i class="fa-solid fa-cloud-arrow-up text-brand-500"></i> Admin Cloud &amp; Identités
+                        <i aria-hidden="true" class="fa-solid fa-cloud-arrow-up text-brand-500"></i> Admin Cloud &amp; Identités
                     </h3>
                     <ul class="space-y-3 text-sm text-slate-300">
                         <li><strong>Microsoft 365 :</strong> Tenant Config, SharePoint, OneDrive, Microsoft Teams, Suite Exchange Online.</li>
@@ -316,10 +319,10 @@
                     </ul>
                 </div>
 
-                <!-- Sécurité & Sauvegardes -->
+                <!-- Sécurité &amp; Sauvegardes -->
                 <div class="bg-slate-800 p-6 rounded-xl border border-slate-700/60 shadow-lg">
                     <h3 class="text-lg font-bold text-white border-b border-slate-700 pb-3 mb-4 flex items-center gap-2">
-                        <i class="fa-solid fa-shield-halved text-emerald-500"></i> Sécurité &amp; Sauvegardes
+                        <i aria-hidden="true" class="fa-solid fa-shield-halved text-emerald-500"></i> Sécurité &amp; Sauvegardes
                     </h3>
                     <ul class="space-y-3 text-sm text-slate-300">
                         <li><strong>Sécurité d'Accès :</strong> Déploiement de MFA Passwordless, création de politiques d'accès conditionnel et d'exclusion avancées.</li>
@@ -329,10 +332,10 @@
                     </ul>
                 </div>
 
-                <!-- Téléphonie & Réseaux -->
+                <!-- Téléphonie &amp; Réseaux -->
                 <div class="bg-slate-800 p-6 rounded-xl border border-slate-700/60 shadow-lg">
                     <h3 class="text-lg font-bold text-white border-b border-slate-700 pb-3 mb-4 flex items-center gap-2">
-                        <i class="fa-solid fa-network-wired text-cyan-500"></i> Téléphonie &amp; Réseaux
+                        <i aria-hidden="true" class="fa-solid fa-network-wired text-cyan-500"></i> Téléphonie &amp; Réseaux
                     </h3>
                     <ul class="space-y-3 text-sm text-slate-300">
                         <li><strong>Architectures Centrex :</strong> Spécialiste de la solution VoIP OVH Centrex (abonnements, pré-paramétrage, installation, gestion des flux téléphoniques clients).</li>
@@ -341,10 +344,10 @@
                     </ul>
                 </div>
 
-                <!-- Diagnostic, Atelier & Maintenance -->
+                <!-- Diagnostic, Atelier &amp; Maintenance -->
                 <div class="bg-slate-800 p-6 rounded-xl border border-slate-700/60 shadow-lg">
                     <h3 class="text-lg font-bold text-white border-b border-slate-700 pb-3 mb-4 flex items-center gap-2">
-                        <i class="fa-solid fa-laptop-medical text-amber-500"></i> Diagnostic &amp; Atelier
+                        <i aria-hidden="true" class="fa-solid fa-laptop-medical text-amber-500"></i> Diagnostic &amp; Atelier
                     </h3>
                     <ul class="space-y-3 text-sm text-slate-300">
                         <li><strong>Dépannage Matériel (Atelier) :</strong> Démontage complexe en laboratoire de matériel informatique (PC portables, tablettes, téléphones).</li>
@@ -353,10 +356,10 @@
                     </ul>
                 </div>
 
-                <!-- Méthodologie & Gouvernance -->
+                <!-- Méthodologie &amp; Gouvernance -->
                 <div class="bg-slate-800 p-6 rounded-xl border border-slate-700/60 shadow-lg">
                     <h3 class="text-lg font-bold text-white border-b border-slate-700 pb-3 mb-4 flex items-center gap-2">
-                        <i class="fa-solid fa-sitemap text-indigo-500"></i> Gouvernance &amp; Méthodes
+                        <i aria-hidden="true" class="fa-solid fa-sitemap text-indigo-500"></i> Gouvernance &amp; Méthodes
                     </h3>
                     <ul class="space-y-3 text-sm text-slate-300">
                         <li><strong>Knowledge Management :</strong> Cartographie systématique des installations clients (photos de baies de brassage annotées, repérage logique, schémas de topologie réseau).</li>
@@ -365,10 +368,10 @@
                     </ul>
                 </div>
 
-                <!-- Langues & Soft Skills -->
+                <!-- Langues &amp; Soft Skills -->
                 <div class="bg-slate-800 p-6 rounded-xl border border-slate-700/60 shadow-lg">
                     <h3 class="text-lg font-bold text-white border-b border-slate-700 pb-3 mb-4 flex items-center gap-2">
-                        <i class="fa-solid fa-users-gear text-pink-500"></i> Relations &amp; Langues
+                        <i aria-hidden="true" class="fa-solid fa-users-gear text-pink-500"></i> Relations &amp; Langues
                     </h3>
                     <ul class="space-y-3 text-sm text-slate-300">
                         <li><strong>Anglais :</strong> Bilingue fluide (adapté aux supports d'éditeurs anglophones internationaux et à la documentation technique complexe).</li>
@@ -376,40 +379,43 @@
                         <li><strong>Autres langues :</strong> Notions d'Italien et de Japonais.</li>
                     </ul>
                 </div>
-<div class="competence-category">
-    <h4 class="text-white font-semibold text-xs mb-2 text-sky-400">🌐 Réseaux & Infrastructure</h4>
-    <ul class="space-y-1.5 text-[11px] text-slate-300">
+<div class="bg-slate-800 p-6 rounded-xl border border-slate-700/60 shadow-lg">
+    <h3 class="text-lg font-bold text-white border-b border-slate-700 pb-3 mb-4 flex items-center gap-2">
+        <i aria-hidden="true" class="fa-solid fa-globe text-cyan-500"></i> Réseaux &amp; Infrastructure
+    </h3>
+    <ul class="space-y-3 text-sm text-slate-300">
              
         <li>
-            • <strong>Services Internet & Routage avancé :</strong> Configuration de baux DHCP statiques, redirection de ports (NAT/PAT) et déploiement de services DNS Dynamique (DynDNS).
+            <strong>Services Internet &amp; Routage avancé :</strong> Configuration de baux DHCP statiques, redirection de ports (NAT/PAT) et déploiement de services DNS Dynamique (DynDNS).
         </li>
         <li>
-            • <strong>Gestion d'accès distants :</strong> Implémentation de protocoles de réveil réseau (<em>Wake on LAN / WAN via Magic Packet</em>) et flux d'infrastructure de streaming local (Sunshine/Moonlight).
+            <strong>Gestion d'accès distants :</strong> Implémentation de protocoles de réveil réseau (<em>Wake on LAN / WAN via Magic Packet</em>) et flux d'infrastructure de streaming local (Sunshine/Moonlight).
         </li>
     </ul>
 </div>
 
-<div class="competence-category mt-4">
-    <h4 class="text-white font-semibold text-xs mb-2 text-sky-400">🖥️ Systèmes & Virtualisation</h4>
-    <ul class="space-y-1.5 text-[11px] text-slate-300">
+<div class="bg-slate-800 p-6 rounded-xl border border-slate-700/60 shadow-lg">
+    <h3 class="text-lg font-bold text-white border-b border-slate-700 pb-3 mb-4 flex items-center gap-2">
+        <i aria-hidden="true" class="fa-solid fa-server text-brand-500"></i> Systèmes &amp; Virtualisation
+    </h3>
+    <ul class="space-y-3 text-sm text-slate-300">
                
         <li>
-            • <strong>Optimisation & Durcissement d'OS :</strong> Création d'environnements de travail hybrides (Windows/Linux via WSL), automatisation de tâches système et déploiement de scripts de nettoyage/débloat de l'OS.
-        </li>
-        <li>
-            • <strong>Analyse d'architectures bas niveau :</strong> Recherche et configuration d'environnements d'émulation complexes (Ryujinx), maintenance de structures de fichiers spécifiques et injection de clés de chiffrement (prod/title keys).
+            <strong>Optimisation &amp; Durcissement d'OS :</strong> Création d'environnements de travail hybrides (Windows/Linux via WSL), automatisation de tâches système et déploiement de scripts de nettoyage/débloat de l'OS.
         </li>
     </ul>
 </div>
 
-<div class="competence-category mt-4">
-    <h4 class="text-white font-semibold text-xs mb-2 text-sky-400">⚙️ Maintenance & Ingénierie Matérielle</h4>
-    <ul class="space-y-1.5 text-[11px] text-slate-300">
+<div class="bg-slate-800 p-6 rounded-xl border border-slate-700/60 shadow-lg">
+    <h3 class="text-lg font-bold text-white border-b border-slate-700 pb-3 mb-4 flex items-center gap-2">
+        <i aria-hidden="true" class="fa-solid fa-gears text-amber-500"></i> Maintenance &amp; Ingénierie Matérielle
+    </h3>
+    <ul class="space-y-3 text-sm text-slate-300">
         <li>
-            • <strong>Architecture PC & Diagnostic :</strong> Conception, assemblage complet sur mesure et diagnostic de pannes matérielles sur configurations de bureau (PC).
+            <strong>Architecture PC &amp; Diagnostic :</strong> Conception, assemblage complet sur mesure et diagnostic de pannes matérielles sur configurations de bureau (PC).
         </li>
         <li>
-            • <strong>Génie Thermique élémentaire :</strong> Optimisation du refroidissement système par modélisation de flux d'air à pression statique positive (limitation de l'intrusion de poussière).
+            <strong>Génie Thermique élémentaire :</strong> Optimisation du refroidissement système par modélisation de flux d'air à pression statique positive (limitation de l'intrusion de poussière).
         </li>
     </ul>
 </div>
@@ -417,16 +423,16 @@
         </div>
 
         <!-- SLIDE 3: Expériences Clés -->
-        <div id="slide3" class="slide-container space-y-8">
+        <div id="slide3" role="tabpanel" aria-labelledby="btn-slide3" class="slide-container space-y-8">
             <h2 class="text-2xl font-bold text-white flex items-center gap-2">
-                <i class="fa-solid fa-briefcase text-brand-500"></i> Parcours Professionnel &amp; Réalisations Majeures
+                <i aria-hidden="true" class="fa-solid fa-briefcase text-brand-500"></i> Parcours Professionnel &amp; Réalisations Majeures
             </h2>
 
             <div class="space-y-6">
 
                 <!-- EXPERIENCE: ALOA INFORMATIQUE (Current) -->
                 <div class="bg-slate-800 rounded-2xl border-l-4 border-brand-500 p-6 md:p-8 shadow-xl relative overflow-hidden">
-                    <span class="absolute top-4 right-4 bg-brand-500/10 text-brand-400 text-xs font-semibold px-3 py-1 rounded-full border border-brand-500/25">Poste Actuel</span>
+                    <span class="no-print absolute top-4 right-4 bg-brand-500/10 text-brand-400 text-xs font-semibold px-3 py-1 rounded-full border border-brand-500/25">Poste Actuel</span>
                     <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4">
                         <div>
                             <h3 class="text-xl font-bold text-white">Technicien Support &amp; Administrateur Cloud N2/N3</h3>
@@ -450,7 +456,7 @@
                             </ul>
                         </div>
                         <div class="bg-slate-900/50 p-4 rounded-xl border border-slate-700/60 h-fit space-y-3">
-                            <h4 class="text-white font-bold text-xs uppercase tracking-wider border-b border-slate-800 pb-2"><i class="fa-solid fa-cube text-brand-500"></i> Stack Technologique</h4>
+                            <h4 class="text-white font-bold text-xs uppercase tracking-wider border-b border-slate-800 pb-2"><i aria-hidden="true" class="fa-solid fa-cube text-brand-500"></i> Stack Technologique</h4>
                             <div class="flex flex-wrap gap-2">
                                 <span class="bg-slate-800 text-slate-200 text-xs px-2 py-1 rounded">Microsoft 365</span>
                                 <span class="bg-slate-800 text-slate-200 text-xs px-2 py-1 rounded">Entra ID</span>
@@ -491,7 +497,7 @@
                             </ul>
                         </div>
                         <div class="bg-slate-900/50 p-4 rounded-xl border border-slate-700/60 h-fit space-y-3">
-                            <h4 class="text-white font-bold text-xs uppercase tracking-wider border-b border-slate-800 pb-2"><i class="fa-solid fa-cube text-blue-400"></i> Stack Technologique</h4>
+                            <h4 class="text-white font-bold text-xs uppercase tracking-wider border-b border-slate-800 pb-2"><i aria-hidden="true" class="fa-solid fa-cube text-blue-400"></i> Stack Technologique</h4>
                             <div class="flex flex-wrap gap-2">
                                 <span class="bg-slate-800 text-slate-200 text-xs px-2 py-1 rounded">Windows Server 2019</span>
                                 <span class="bg-slate-800 text-slate-200 text-xs px-2 py-1 rounded">Routage WAN/LAN</span>
@@ -542,10 +548,10 @@
             </div>
         </div>
 
-        <!-- SLIDE 4: Historique de Parcours & Formations -->
-        <div id="slide4" class="slide-container space-y-8">
+        <!-- SLIDE 4: Historique de Parcours &amp; Formations -->
+        <div id="slide4" role="tabpanel" aria-labelledby="btn-slide4" class="slide-container space-y-8">
             <h2 class="text-2xl font-bold text-white flex items-center gap-2">
-                <i class="fa-solid fa-clock-rotate-left text-brand-500"></i> Historique Global &amp; Formations
+                <i aria-hidden="true" class="fa-solid fa-clock-rotate-left text-brand-500"></i> Historique Global &amp; Formations
             </h2>
 
             <div class="bg-slate-800 rounded-2xl p-6 border border-slate-700/70 shadow-xl overflow-hidden">
@@ -562,7 +568,7 @@
                         <tbody class="divide-y divide-slate-700/40 text-sm text-slate-300">
                             <!-- ALOA -->
                             <tr class="hover:bg-slate-700/20 transition-colors">
-                                <td class="py-4 px-4 font-bold text-white">2023 - 2026</td>
+                                <td class="py-4 px-4 font-bold text-white">Depuis 2023</td>
                                 <td class="py-4 px-4">Technicien Support &amp; Administrateur Cloud N2/N3</td>
                                 <td class="py-4 px-4">ALOA Informatique</td>
                                 <td class="py-4 px-4 text-slate-400">Admin Microsoft 365, Partner Center GDAP, MFA, Backup (Veeam/Iperius), Console Hornetsecurity, VoIP OVH Centrex, Labo &amp; Assemblage.</td>
@@ -590,14 +596,14 @@
                             </tr>
                             <!-- PSYCHO -->
                             <tr class="hover:bg-slate-700/20 transition-colors">
-                                <td class="py-4 px-4 font-bold text-slate-500">2010 - 2015</td>
+                                <td class="py-4 px-4 font-bold text-slate-400">2010 - 2015</td>
                                 <td class="py-4 px-4">Études de Psychologie et d'Anglais</td>
-                                <td class="py-4 px-4">Université d'Aix en provence </td>
+                                <td class="py-4 px-4">Université d'Aix-en-Provence</td>
                                 <td class="py-4 px-4 text-slate-400">Comportements humains, méthodologies d'écoute active, maîtrise bilingue de l'Anglais écrit &amp; oral.</td>
                             </tr>
                             <!-- BAC -->
                             <tr class="hover:bg-slate-700/20 transition-colors">
-                                <td class="py-4 px-4 font-bold text-slate-500">2010</td>
+                                <td class="py-4 px-4 font-bold text-slate-400">2010</td>
                                 <td class="py-4 px-4">Baccalauréat Littéraire (Option Anglais / Arts Plastiques)</td>
                                 <td class="py-4 px-4">Lycée Marseilleveyre</td>
                                 <td class="py-4 px-4 text-slate-400">Écriture, logique d'analyse et créativité artistique (dessin d'observation).</td>
@@ -609,17 +615,17 @@
         </div>
 
         <!-- SLIDE 5: Pourquoi me Recruter ? -->
-        <div id="slide5" class="slide-container space-y-8">
+        <div id="slide5" role="tabpanel" aria-labelledby="btn-slide5" class="slide-container space-y-8">
             <h2 class="text-2xl font-bold text-white flex items-center gap-2">
-                <i class="fa-solid fa-shield-halved text-brand-500"></i> Pourquoi Me Recruter ? Valeur Ajoutée d'un Profil N2/N3 Autonome
+                <i aria-hidden="true" class="fa-solid fa-shield-halved text-brand-500"></i> Pourquoi Me Recruter ? Valeur Ajoutée d'un Profil N2/N3 Autonome
             </h2>
 
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 text-slate-300">
+            <div class="print-cols-2 grid grid-cols-1 md:grid-cols-2 gap-8 text-slate-300">
                 <!-- Card 1: Technical Autonomy -->
                 <div class="bg-slate-800 p-6 rounded-xl border border-slate-700/60 shadow-lg relative overflow-hidden">
-                    <span class="text-5xl text-slate-700/10 absolute right-4 bottom-4 pointer-events-none"><i class="fa-solid fa-screwdriver-wrench"></i></span>
+                    <span class="text-5xl text-slate-700/10 absolute right-4 bottom-4 pointer-events-none"><i aria-hidden="true" class="fa-solid fa-screwdriver-wrench"></i></span>
                     <h3 class="text-lg font-bold text-white mb-3 flex items-center gap-2">
-                        <i class="fa-solid fa-check-double text-brand-500"></i> Autonomie et "Lab" de Diagnostic Privé
+                        <i aria-hidden="true" class="fa-solid fa-check-double text-brand-500"></i> Autonomie et "Lab" de Diagnostic Privé
                     </h3>
                     <p class="text-sm leading-relaxed text-justify mb-4">
                         Je ne me repose pas uniquement sur les solutions tierces de l'entreprise. En disposant de mes propres outils d'intervention blindés en lecture seule (comme ma clé <strong>IODD Mini</strong> embarquant des <strong>VHDX d'analyse configurées par mes soins</strong>), je m'assure de l'intégrité de mes dépannages, de la décontamination de matériels et de la protection des systèmes hôtes.
@@ -631,9 +637,9 @@
 
                 <!-- Card 2: Knowledge Management -->
                 <div class="bg-slate-800 p-6 rounded-xl border border-slate-700/60 shadow-lg relative overflow-hidden">
-                    <span class="text-5xl text-slate-700/10 absolute right-4 bottom-4 pointer-events-none"><i class="fa-solid fa-folder-open"></i></span>
+                    <span class="text-5xl text-slate-700/10 absolute right-4 bottom-4 pointer-events-none"><i aria-hidden="true" class="fa-solid fa-folder-open"></i></span>
                     <h3 class="text-lg font-bold text-white mb-3 flex items-center gap-2">
-                        <i class="fa-solid fa-network-wired text-brand-500"></i> Esprit de Documentation &amp; "Zéro Perte de Temps"
+                        <i aria-hidden="true" class="fa-solid fa-network-wired text-brand-500"></i> Esprit de Documentation &amp; "Zéro Perte de Temps"
                     </h3>
                     <p class="text-sm leading-relaxed text-justify mb-4">
                         Je ne conçois pas de résolution de pannes sans archivage ni cartographie pour l'équipe. C'est l'essence même de mon action : documenter visuellement, annoter des photographies de baies de brassage physiques, schématiser les plans d'adressage IP (LAN/WAN) et recenser de manière extrêmement sécurisée les configurations de routage et VPN de chaque client.
@@ -647,22 +653,22 @@
             <!-- Interpersonal profile panel -->
             <div class="bg-slate-800/40 p-6 rounded-xl border border-slate-700/50">
                 <h3 class="text-lg font-bold text-white mb-4 flex items-center gap-2">
-                    <i class="fa-solid fa-comments text-amber-500"></i> Le sens du service au-delà de la technique
+                    <i aria-hidden="true" class="fa-solid fa-comments text-amber-500"></i> Le sens du service au-delà de la technique
                 </h3>
                 <p class="text-sm text-slate-300 leading-relaxed text-justify">
                     Grâce à mon parcours initial en psychologie et mes formations poussées en relation d'affaires (parcours d'excellence Orange / AVEM Crédit Agricole), j'ai acquis une grande finesse dans la prise en charge de crises. Face à une panne critique ou un client en colère, je sais vulgariser la solution technique sans condescendance, apaiser la situation et rassurer l'utilisateur VIP, en français comme en anglais.
                 </p>
             </div>
         </div>
-        <div id="slide6" class="slide-container hidden p-6">
-    <h2 class="text-2xl font-bold mb-6 text-white">Infrastructure & DevOp</h2>
+        <div id="slide6" role="tabpanel" aria-labelledby="btn-slide6" class="no-print slide-container space-y-6">
+    <h2 class="text-2xl font-bold mb-6 text-white">Infrastructure &amp; DevOps</h2>
     <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <div class="bg-slate-800 p-5 rounded-xl border border-slate-700">
             <h3 class="font-bold mb-2 text-blue-400">Architecture Cloud</h3>
             <p class="text-sm text-slate-300">Hébergement <strong>GitHub Pages</strong> avec routage DNS <strong>Cloudflare</strong> pour une sécurité et une performance optimales.</p>
         </div>
         <div class="bg-slate-800 p-5 rounded-xl border border-slate-700">
-            <h3 class="font-bold mb-2 text-blue-400">Sécurité & SSL</h3>
+            <h3 class="font-bold mb-2 text-blue-400">Sécurité &amp; SSL</h3>
             <p class="text-sm text-slate-300">Mise en place de <strong>SSL/TLS Full (Strict)</strong>, masquage IP via proxy inversé et durcissement via records <strong>SPF/DKIM/DMARC</strong>.</p>
         </div>
         <div class="bg-slate-800 p-5 rounded-xl border border-slate-700">
@@ -670,17 +676,18 @@
             <p class="text-sm text-slate-300">Architecture de routage d'e-mails (<code>contact@walter-bohr.com</code>) assurant la délivrabilité professionnelle.</p>
         </div>
     </div>
+        </div>
 
     </main>
 
     <!-- Footer / Nav Controls -->
-    <footer class="bg-slate-900 border-t border-slate-800 py-6 px-4 text-center text-slate-500 text-xs">
+    <footer class="bg-slate-900 border-t border-slate-800 py-6 px-4 text-center text-slate-400 text-xs">
         <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4">
-            <p>© 2026 - Portfolio Professionnel Interactif de Loïc Ponsot. Hébergé avec succès sur <a href="http://walter-bohr.com" class="text-brand-500 hover:underline">walter-bohr.com</a></p>
+            <p>© 2026 - Portfolio Professionnel Interactif de Loïc Ponsot. Hébergé avec succès sur <a href="https://walter-bohr.com" class="text-brand-500 hover:underline">walter-bohr.com</a></p>
             <div class="flex items-center gap-4 text-slate-400">
-                <span><i class="fa-solid fa-code text-brand-500"></i> Code source optimisé pour la production</span>
+                <span><i aria-hidden="true" class="fa-solid fa-code text-brand-500"></i> Code source optimisé pour la production</span>
                 <span>|</span>
-                <span>Version 3.5 (N2/N3 à consolider)</span>
+                <span>Version 3.6</span>
             </div>
         </div>
     </footer>
@@ -704,12 +711,16 @@
             const navButtons = document.querySelectorAll('.nav-btn');
             navButtons.forEach(btn => {
                 btn.className = "nav-btn px-4 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-2 shrink-0 text-slate-400 hover:bg-slate-800 hover:text-slate-200";
+                btn.setAttribute('aria-selected', 'false');
+                btn.tabIndex = -1;
             });
 
             // Highlight Active Button
             const activeButton = document.getElementById('btn-slide' + slideNumber);
             if (activeButton) {
-                activeButton.className = "nav-btn px-4 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-2 shrink-0 bg-brand-600 text-white shadow-md shadow-brand-500/20";
+                activeButton.className = "nav-btn px-4 py-2.5 rounded-lg text-sm font-semibold transition-all duration-200 flex items-center gap-2 shrink-0 bg-brand-700 text-white shadow-md shadow-brand-500/20";
+                activeButton.setAttribute('aria-selected', 'true');
+                activeButton.tabIndex = 0;
             }
 
             // Sync currentSlide variable with the action
@@ -722,37 +733,41 @@
             });
         }
 
-        // Swipe alternative touch support for sliding panel navigation on smartphones
-        let touchstartX = 0;
-        let touchendX = 0;
         let currentSlide = 1;
-        const totalSlides = 5;
+        const totalSlides = document.querySelectorAll('.slide-container').length;
 
-        function checkDirection() {
-            if (touchendX < touchstartX - 70) {
-                // Swipe Left -> Next Slide
-                if (currentSlide < totalSlides) {
-                    currentSlide++;
-                    switchSlide(currentSlide);
-                }
-            }
-            if (touchendX > touchstartX + 70) {
-                // Swipe Right -> Previous Slide
-                if (currentSlide > 1) {
-                    currentSlide--;
-                    switchSlide(currentSlide);
-                }
-            }
-        }
+        // Keyboard navigation between tabs (arrow keys, Home, End)
+        document.querySelector('[role="tablist"]').addEventListener('keydown', e => {
+            const target = {
+                ArrowRight: currentSlide % totalSlides + 1,
+                ArrowLeft: (currentSlide + totalSlides - 2) % totalSlides + 1,
+                Home: 1,
+                End: totalSlides
+            }[e.key];
+            if (!target) return;
+            e.preventDefault();
+            switchSlide(target);
+            document.getElementById('btn-slide' + target).focus();
+        });
+
+        // Swipe support on smartphones: only clearly horizontal gestures,
+        // ignored inside areas that scroll horizontally (tab bar, table)
+        let touchStart = null;
 
         document.addEventListener('touchstart', e => {
-            touchstartX = e.changedTouches[0].screenX;
-        });
+            const ignored = e.touches.length > 1 || e.target.closest('nav, .overflow-x-auto');
+            touchStart = ignored ? null : { x: e.touches[0].clientX, y: e.touches[0].clientY };
+        }, { passive: true });
 
         document.addEventListener('touchend', e => {
-            touchendX = e.changedTouches[0].screenX;
-            checkDirection();
-        });
+            if (!touchStart) return;
+            const dx = e.changedTouches[0].clientX - touchStart.x;
+            const dy = e.changedTouches[0].clientY - touchStart.y;
+            touchStart = null;
+            if (Math.abs(dx) < 70 || Math.abs(dx) < 2 * Math.abs(dy)) return;
+            const next = currentSlide + (dx < 0 ? 1 : -1);
+            if (next >= 1 && next <= totalSlides) switchSlide(next);
+        }, { passive: true });
     </script>
 </body>
 </html>
