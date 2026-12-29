@@ -99,13 +99,13 @@
             main .p-4 { padding: 0.4rem !important; }
             main td, main th { padding: 0.25rem 0.4rem !important; }
             main .text-sm, main p { font-size: 9pt !important; line-height: 1.35 !important; }
-            main h3 { font-size: 11pt !important; margin-bottom: 0.3rem !important; padding-bottom: 0.2rem !important; }
+            main h3 { font-size: 11pt !important; line-height: 1.25 !important; margin-bottom: 0.3rem !important; padding-bottom: 0.2rem !important; }
             main ul > li + li { margin-top: 0.2rem !important; }
             main .absolute.pointer-events-none { display: none !important; }
             main .overflow-hidden, main .overflow-x-auto { overflow: visible !important; }
             tr, li { page-break-inside: avoid; }
             #slide3 .bg-slate-800.rounded-2xl { page-break-inside: auto; }
-            #slide3 .rounded-2xl > .flex { page-break-after: avoid; }
+            #slide3 .rounded-2xl > .flex { page-break-after: avoid; margin-bottom: 0.2rem !important; }
             .slide-container > * + * { margin-top: 0.5rem !important; }
             main .space-y-6 > * + *, main .space-y-4 > * + *, main .space-y-3 > * + * { margin-top: 0.4rem !important; }
             main .leading-relaxed { margin-bottom: 0.3rem !important; }
@@ -120,6 +120,7 @@
                 margin-bottom: 0.5rem !important;
             }
             .print-cols-2 > *, .print-cols-3 > *, .print-cols-4 > * { margin-bottom: 0 !important; }
+            #slide3 .space-y-6 > * { margin-top: 0 !important; margin-bottom: 0.35rem !important; }
             h1, h2, h3, h4, strong {
                 color: #0f172a !important;
             }
@@ -365,6 +366,7 @@
                         <li><strong>Knowledge Management :</strong> Cartographie systématique des installations clients (photos de baies de brassage annotées, repérage logique, schémas de topologie réseau).</li>
                         <li><strong>Documentation SI :</strong> Création de référentiels d'accès sécurisés au format structuré (adressage IP, WAN/LAN, matériels managés, clés de sécurité, sessions).</li>
                         <li><strong>Supervision :</strong> Monitoring de parc d'infrastructures en temps réel avec analyse de récurrences d'incidents complexes (KPI ITIL).</li>
+                        <li><strong>Capitalisation :</strong> Base personnelle de problèmes et résolutions versionnée sous Git, en cours de construction.</li>
                     </ul>
                 </div>
 
@@ -545,6 +547,26 @@
                     </ul>
                 </div>
 
+                <!-- PROJET PERSONNEL : BASE DE CONNAISSANCES -->
+                <div class="bg-slate-800 rounded-2xl border-l-4 border-brand-500 p-6 md:p-8 shadow-xl">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-2 mb-4">
+                        <div>
+                            <h3 class="text-xl font-bold text-white">Base de connaissances sysadmin</h3>
+                            <p class="text-brand-500 font-medium">Projet personnel (dépôt Git privé)</p>
+                        </div>
+                        <span class="text-slate-400 text-sm font-semibold bg-slate-900 px-3 py-1.5 rounded-lg border border-slate-700/50 self-start md:self-center">Depuis Décembre 2026</span>
+                    </div>
+                    <div class="space-y-4 text-sm text-slate-300">
+                        <p class="italic text-slate-400">
+                            Projet récent, en construction : un référentiel de problèmes et résolutions, enrichi au fil des interventions (systèmes, réseaux, Microsoft 365, téléphonie, domaines), pour diagnostiquer plus vite avec des solutions testées et validées.
+                        </p>
+                        <ul class="space-y-2.5 list-disc pl-5">
+                            <li><strong>Un modèle de fiche unique :</strong> hypothèse principale, vérifications, correctif, puis retour arrière.</li>
+                            <li><strong>La sécurité d'abord :</strong> diagnostic en lecture seule séparé des actions en production, fiches anonymisées.</li>
+                        </ul>
+                    </div>
+                </div>
+
             </div>
         </div>
 
@@ -687,7 +709,7 @@
             <div class="flex items-center gap-4 text-slate-400">
                 <span><i aria-hidden="true" class="fa-solid fa-code text-brand-500"></i> Code source optimisé pour la production</span>
                 <span>|</span>
-                <span>Version 3.6</span>
+                <span>Version 3.7</span>
             </div>
         </div>
     </footer>
